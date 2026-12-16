@@ -1,0 +1,21 @@
+# data (not redistributed)
+data/
+# large predictions / caches
+outputs/**/*.npz
+outputs/dev/*.pt
+outputs/ablation/*.pt
+outputs/lodo/*.pt
+outputs/baselines/*.pt
+outputs/logs/
+# manuscript drafts are not part of the code repository
+paper/*.docx
+paper/manuscript_text.py
+paper/build_manuscript.py
+paper/fill_text.json
+paper/github_url.txt
+paper/literature_matrix.md
+paper_notes.md
+kaggle/
+__pycache__/
+*.pyc
+notebooks/_test_*.py

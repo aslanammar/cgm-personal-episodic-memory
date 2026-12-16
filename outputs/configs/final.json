@@ -1,0 +1,125 @@
+[
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "pem_s42",
+  "seed": 42,
+  "test": true,
+  "out": "final"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "none_s42",
+  "mem": "none",
+  "seed": 42,
+  "test": true,
+  "out": "final"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "pem_s123",
+  "seed": 123,
+  "test": true,
+  "out": "final"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "none_s123",
+  "mem": "none",
+  "seed": 123,
+  "test": true,
+  "out": "final"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "pem_s2026",
+  "seed": 2026,
+  "test": true,
+  "out": "final"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "none_s2026",
+  "mem": "none",
+  "seed": 2026,
+  "test": true,
+  "out": "final"
+ }
+]

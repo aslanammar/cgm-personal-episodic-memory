@@ -1,0 +1,12 @@
+{
+ "median": {
+  "participant": 66,
+  "memory_days": 9.916666666666666,
+  "ms_per_forecast": 3.1076159997610375
+ },
+ "largest": {
+  "participant": 346,
+  "memory_days": 573.9791666666666,
+  "ms_per_forecast": 35.99274200038053
+ }
+}

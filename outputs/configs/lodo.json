@@ -1,0 +1,452 @@
+[
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "lodo_pem_AZT1D",
+  "exclude_datasets": [
+   "AZT1D"
+  ],
+  "test": true,
+  "out": "lodo"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "lodo_none_AZT1D",
+  "mem": "none",
+  "exclude_datasets": [
+   "AZT1D"
+  ],
+  "test": true,
+  "out": "lodo"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "lodo_pem_BIG_IDEA_LAB",
+  "exclude_datasets": [
+   "BIG_IDEA_LAB"
+  ],
+  "test": true,
+  "out": "lodo"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "lodo_none_BIG_IDEA_LAB",
+  "mem": "none",
+  "exclude_datasets": [
+   "BIG_IDEA_LAB"
+  ],
+  "test": true,
+  "out": "lodo"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "lodo_pem_BrisT1D",
+  "exclude_datasets": [
+   "Bris-T1D Open"
+  ],
+  "test": true,
+  "out": "lodo"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "lodo_none_BrisT1D",
+  "mem": "none",
+  "exclude_datasets": [
+   "Bris-T1D Open"
+  ],
+  "test": true,
+  "out": "lodo"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "lodo_pem_CGMacros",
+  "exclude_datasets": [
+   "CGMacros"
+  ],
+  "test": true,
+  "out": "lodo"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "lodo_none_CGMacros",
+  "mem": "none",
+  "exclude_datasets": [
+   "CGMacros"
+  ],
+  "test": true,
+  "out": "lodo"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "lodo_pem_D1NAMO",
+  "exclude_datasets": [
+   "D1NAMO"
+  ],
+  "test": true,
+  "out": "lodo"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "lodo_none_D1NAMO",
+  "mem": "none",
+  "exclude_datasets": [
+   "D1NAMO"
+  ],
+  "test": true,
+  "out": "lodo"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "lodo_pem_HUPAUCM",
+  "exclude_datasets": [
+   "HUPA-UCM"
+  ],
+  "test": true,
+  "out": "lodo"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "lodo_none_HUPAUCM",
+  "mem": "none",
+  "exclude_datasets": [
+   "HUPA-UCM"
+  ],
+  "test": true,
+  "out": "lodo"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "lodo_pem_Hall2018",
+  "exclude_datasets": [
+   "Hall2018"
+  ],
+  "test": true,
+  "out": "lodo"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "lodo_none_Hall2018",
+  "mem": "none",
+  "exclude_datasets": [
+   "Hall2018"
+  ],
+  "test": true,
+  "out": "lodo"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "lodo_pem_ShanghaiT1DM",
+  "exclude_datasets": [
+   "ShanghaiT1DM"
+  ],
+  "test": true,
+  "out": "lodo"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "lodo_none_ShanghaiT1DM",
+  "mem": "none",
+  "exclude_datasets": [
+   "ShanghaiT1DM"
+  ],
+  "test": true,
+  "out": "lodo"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "lodo_pem_ShanghaiT2DM",
+  "exclude_datasets": [
+   "ShanghaiT2DM"
+  ],
+  "test": true,
+  "out": "lodo"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "lodo_none_ShanghaiT2DM",
+  "mem": "none",
+  "exclude_datasets": [
+   "ShanghaiT2DM"
+  ],
+  "test": true,
+  "out": "lodo"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "lodo_pem_T1DMUOM",
+  "exclude_datasets": [
+   "T1DM-UOM"
+  ],
+  "test": true,
+  "out": "lodo"
+ },
+ {
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "name": "lodo_none_T1DMUOM",
+  "mem": "none",
+  "exclude_datasets": [
+   "T1DM-UOM"
+  ],
+  "test": true,
+  "out": "lodo"
+ }
+]

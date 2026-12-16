@@ -1,0 +1,7 @@
+[
+ {"name":"abl_nodaily","stride":2,"epochs":8,"drop":0.2,"wd":1e-3,"an_key":24,"key2":{"keylen":72,"w_shape":1,"w_level":1,"w_tod":0.5,"w_slope":1},"K2":16,"daily":0,"seed":42,"test":true,"out":"ablation"},
+ {"name":"abl_nokey2","stride":2,"epochs":8,"drop":0.2,"wd":1e-3,"an_key":24,"daily":7,"seed":42,"test":true,"out":"ablation"},
+ {"name":"abl_noankey","stride":2,"epochs":8,"drop":0.2,"wd":1e-3,"an_key":0,"key2":{"keylen":72,"w_shape":1,"w_level":1,"w_tod":0.5,"w_slope":1},"K2":16,"daily":7,"seed":42,"test":true,"out":"ablation"},
+ {"name":"abl_notod","stride":2,"epochs":8,"drop":0.2,"wd":1e-3,"an_key":24,"key":{"keylen":24,"w_shape":1,"w_level":1,"w_tod":0.0,"w_slope":1},"key2":{"keylen":72,"w_shape":1,"w_level":1,"w_tod":0.0,"w_slope":1},"K2":16,"daily":7,"seed":42,"test":true,"out":"ablation"},
+ {"name":"abl_popmem","mem":"population","stride":2,"epochs":8,"drop":0.2,"wd":1e-3,"an_key":24,"key":{"keylen":24,"w_shape":1,"w_level":1,"w_tod":0.5,"w_slope":1,"pop_max":50000},"key2":{"keylen":72,"w_shape":1,"w_level":1,"w_tod":0.5,"w_slope":1,"pop_max":50000},"K2":16,"daily":0,"seed":42,"test":true,"out":"ablation"}
+]

@@ -1,0 +1,1 @@
+[{"name":"d02_k64","stride":2,"epochs":8,"K":64},{"name":"d02_tod1","stride":2,"epochs":8,"key":{"keylen":24,"w_shape":1,"w_level":1,"w_tod":1.0,"w_slope":1}},{"name":"d02_drop2","stride":2,"epochs":8,"drop":0.2,"wd":1e-3},{"name":"d02_kl48","stride":2,"epochs":8,"key":{"keylen":48,"w_shape":1,"w_level":1,"w_tod":0.5,"w_slope":1}}]

@@ -1,0 +1,1 @@
+[{"name":"d04_a","stride":2,"epochs":8,"drop":0.2,"wd":1e-3,"an_key":24,"key2":{"keylen":72,"w_shape":1,"w_level":1,"w_tod":0.5,"w_slope":1},"K2":16},{"name":"d04_b","stride":1,"epochs":6,"drop":0.2,"wd":1e-3,"an_key":24,"key2":{"keylen":72,"w_shape":1,"w_level":1,"w_tod":0.5,"w_slope":1},"K2":16}]
