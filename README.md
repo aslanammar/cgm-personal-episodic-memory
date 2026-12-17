@@ -14,17 +14,21 @@ happens through memory lookup only — no per-person training — at about 3 ms 
 | Method | 15 min | 30 min | 60 min | 90 min |
 |---|---|---|---|---|
 | Persistence | 10.43 | 18.07 | 28.37 | 35.13 |
-| LSTM (GlucoFM-Bench configuration) | 7.95 | 15.26 | 26.09 | 32.57 |
+| LSTM replica (GlucoFM-Bench configuration, 30-epoch cap; trained to convergence: 15.19 at 30 min) | 7.95 | 15.26 | 26.09 | 32.57 |
 | Chronos-2, 12-h context (zero-shot) | 8.12 | 15.62 | 26.30 | 32.85 |
 | LightGBM | 7.45 | 14.51 | 24.07 | 29.50 |
-| Same network without memory | 7.53 | 14.47 | 23.82 | 29.21 |
+| Same network without memory (seed mean) | 7.55 | 14.50 | 23.88 | 29.29 |
 | No-memory + per-participant fine-tuning | 7.38 | 13.97 | 22.71 | 27.65 |
-| **PEM (3-seed ensemble)** | **7.12** | **13.49** | **21.70** | **26.22** |
+| **PEM (seed mean, primary)** | **7.15** | **13.54** | **21.81** | **26.38** |
+| PEM (3-seed ensemble) | 7.12 | 13.49 | 21.70 | 26.22 |
 
-On a fixed subset (9,915 windows) PEM: 13.30 / 21.58 mg/dL at 30 / 60 min vs TimesFM-2.5 with up to 28 days of
-history 13.62 / 22.70 and Chronos-2 with full history 13.65 / 22.41. Leave-one-dataset-out (each cohort excluded
-from training, its participants contribute memory only): PEM 13.70 / 22.13 mg/dL vs 14.88 / 24.57 for the no-memory
-network under the same exclusion. Full tables: `outputs/tables/`.
+Best published GlucoFM-Bench result, pooled over the same ten cohorts (participant-weighted): 14.35 mg/dL at 30 min.
+On a fixed subset (9,915 windows) PEM with memory capped at 28 days (as for the foundation models): 13.33 / 21.67 mg/dL
+at 30 / 60 min vs TimesFM-2.5 13.62 / 22.70 and Chronos-2 13.65 / 22.41 with up to 28 days of history. Memory frozen at
+the end of training: 13.65 mg/dL (fine-tuning 13.97). Leave-one-dataset-out (each cohort excluded from training, its
+participants contribute memory only): PEM 13.70 / 22.13 mg/dL vs 14.88 / 24.57 for the no-memory network under the
+same exclusion. Weaknesses: hypoglycaemia (PEM worse than persistence and Chronos-2) and short histories. Full tables:
+`outputs/tables/` (revision analyses: `rev_*.csv`, `notebooks/cgm_revision.py`).
 
 ## Repository layout
 
@@ -55,6 +59,9 @@ python notebooks/cgm_train.py outputs/configs/final.json            # PEM and no
 python notebooks/cgm_baselines.py test                               # classical comparators
 python notebooks/cgm_train.py outputs/configs/lodo_a.json && python notebooks/cgm_train.py outputs/configs/lodo_b.json  # LODO
 python notebooks/cgm_analysis.py && python notebooks/cgm_analysis_ext.py all && python notebooks/lodo_summary.py
+python notebooks/make_ablation_seeds.py && python notebooks/cgm_train.py outputs/configs/ablation_seeds.json   # 3-seed ablations
+python notebooks/cgm_lstm.py 6 200 15 123 1                         # LSTM replica to convergence (30 min)
+python notebooks/cgm_revision.py all                                 # revision analyses (rev_*.csv)
 ```
 
 The raw data are not redistributed here; see the original licences (GlucoFM-Bench: CC BY-NC-SA 4.0 aggregate;

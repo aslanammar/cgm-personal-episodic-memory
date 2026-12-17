@@ -1,7 +1,8 @@
 # Experiment log — CGM forecasting with a personal episodic memory
 
 All numbers are participant-mean RMSE (mg/dL) unless stated. "val" = last 10 % of each participant's training portion.
-Test numbers appear only after the FROZEN entry.
+Test numbers of PEM appear only after the FROZEN entry. (Correction 2026-12-17: test results of the comparators — which
+do not depend on PEM — were logged before FROZEN; see protocol amendment A5.)
 
 ## 2026-12-16 — setup
 - Topic chosen after literature scan (GlucoFM-Bench 2606.06881, GlucoAgent 2611.04126, GlyRAG 2601.05353, CGM-LSM
@@ -135,8 +136,8 @@ participant's own earlier data.
 - Hypoglycaemia stratum (30 min): PEM 19.17 vs no-memory 20.47, LSTM 19.65, Chronos-2 12-h 16.54 → TSFMs better in
   hypoglycaemia (limitation).
 - Kaggle notebook aslanammar/cgm-02-gpu-comparators (GPU T4×2, private input dataset aslanammar/cgm-forecast-proc =
-  series.npz + subjects.csv + UCHTT1DM arrays): LSTM replica 4 horizons × seeds 42/123/2026 (max 40 epochs, patience 8,
-  val-selected), Chronos-2 and TimesFM-2.5 zero-shot with 12-h context on all test windows and full history (≤ 8,064
+  series.npz + subjects.csv + UCHTT1DM arrays): LSTM replica 4 horizons (planned seeds 42/123/2026, max 40 epochs,
+  patience 8; actually run — see amendment A2 — seed 42 only, max 30 epochs, patience 6; val-selected), Chronos-2 and TimesFM-2.5 zero-shot with 12-h context on all test windows and full history (≤ 8,064
   points = 28 d) on the fixed subset (≤ 32 origins / participant, seed 2026), plus UCHTT1DM. These comparators are fixed
   a priori (no tuning on test), so their test numbers can be read before PEM is frozen without influencing PEM design.
 - Jaeb public datasets (REPLACE-BG, WISDM …) require entering name/e-mail and accepting terms in a form → not used
@@ -154,3 +155,15 @@ participant's own earlier data.
   overall (13.97) and in 9/10 cohorts.
 - Manuscript: LODO_TEXT filled, Fig. 5b redrawn as a dot plot (legend no longer overlapped bars), UCHTT1DM paragraph now
   cites Table VI (was V), abstract shortened to 248 words (JBHI limit 250).
+
+## 2026-12-17 ~06:00 — internal major revision (protocol A5; `notebooks/cgm_revision.py`, tables `outputs/tables/rev_*.csv`)
+- Primary = seed mean (7.15 / 13.54 / 21.81 / 26.38); no memory 14.50 at 30 min (−0.96 [−1.06, −0.86]); fine-tuning
+  seed-matched −0.44. PEM memory capped at 28 d on the TSFM subset 13.33 (full 13.35) vs TimesFM-2.5 13.62, Chronos-2
+  13.65. Memory frozen at training end 13.65 (fine-tuning 13.97 seed-matched). Hypoglycaemia events, MARD, T1D subgroup,
+  gain vs record length, time-of-day check and pooled published comparison added (see paper/response_to_internal_review.md).
+- 3-seed ablations (configs outputs/configs/ablation_seeds.json, run 00:30–02:43): seed-matched Δ at 30 min — daily
+  +0.14 [0.10, 0.17] (+0.38 at 60), key residual +0.13, time of day +0.06, 6-h set +0.02 (p_Holm 0.054; +0.09 at 60),
+  population memory +0.88 vs PEM and +0.75 vs − daily (14.43 vs no memory 14.50).
+- LSTM replica h=6 retrained on CPU to convergence (seed 123, ≤200 epochs, patience 15; 02:43–05:51; best val epoch 38
+  of 53, val 14.16): test 15.19 vs 15.26 for the 30-epoch replica (−0.07 [−0.11, −0.03]); above the published LSTM in all
+  10 cohorts (pooled 15.19 vs 14.38) → the epoch cap does not explain the gap; text corrected. PEM −1.65 [−1.81, −1.50].

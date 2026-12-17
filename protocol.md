@@ -107,3 +107,15 @@ negative experiments stay in `experiment_log.md`.
   were not used; external validation = UCHTT1DM (downloaded from the authors' GitHub; evaluation only) and
   leave-one-dataset-out.
 - A4 (2026-12-16). LightGBM with memory-summary features was added as a model-agnostic check of the memory effect.
+- A5 (2026-12-17, after internal review; all test results of the frozen models already known). Deviations made
+  explicit and analyses added, none of which changes the frozen PEM: (i) the primary estimate follows §7 (seed mean of
+  per-participant RMSE); the seed ensemble, which earlier drafts headlined, is secondary. (ii) Temporal lag was computed
+  as the shift minimising the mean squared distance between forecast and observed series, not by cross-correlation
+  (§5). (iii) Added analyses: PEM with memory capped to the 28 days given to the TSFMs (subset); PEM with memory frozen
+  at the end of the training portion; three seeds for every component ablation with seed-matched comparison;
+  seed-matched comparison with fine-tuning; type 1 vs other cohorts; gain vs record length; hypoglycaemia detection
+  (sensitivity, PPV, F1) and MARD; participant-weighted pooled comparison with the best published GlucoFM-Bench values;
+  benchmark LSTM retrained on CPU to convergence for the 30-min horizon (seed 123, ≤200 epochs, patience 15).
+  (iv) Disclosure: comparator test results were obtained while PEM was developed on validation data, so it was known
+  before the freeze that long-context TSFMs were the strongest comparator. Log line 4 of experiment_log.md ("test
+  numbers appear only after FROZEN") applies to PEM only.

@@ -1,6 +1,7 @@
 # %% [markdown]
 # # CGM forecasting — GPU comparators
-# Benchmark LSTM replica (Martinsson et al., GlucoFM-Bench configuration; 4 horizons × 3 seeds) and zero-shot
+# Benchmark LSTM replica (Martinsson et al., GlucoFM-Bench configuration; 4 horizons, seed 42, ≤30 epochs, patience 6
+# because of the GPU quota — the original plan of 3 seeds × 40 epochs was not run) and zero-shot
 # Chronos-2 / TimesFM-2.5 (12-h context on every test window; full personal history on a fixed subset), on exactly the
 # windows used by the local study code. Results are printed as compact CSV between @@BEGIN/@@END markers.
 

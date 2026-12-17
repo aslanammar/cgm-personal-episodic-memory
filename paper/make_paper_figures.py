@@ -17,11 +17,11 @@ plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 8, 'axes.edgecol
                      'xtick.color': INK2, 'ytick.color': INK2, 'axes.grid': True, 'grid.color': GRID, 'grid.linewidth': 0.5,
                      'axes.spines.top': False, 'axes.spines.right': False, 'axes.titlesize': 9, 'axes.titleweight': 'bold',
                      'legend.frameon': False, 'savefig.dpi': 600})
-NAMES = {'persistence': 'Persistence', 'ridge': 'Ridge AR', 'lgbm': 'LightGBM', 'lstm_s42': 'LSTM (benchmark)',
+NAMES = {'persistence': 'Persistence', 'ridge': 'Ridge AR', 'lgbm': 'LightGBM', 'lstm_s42': 'LSTM (our replica)',
          'chronos2_144': 'Chronos-2 12 h', 'chronos2_144_sub': 'Chronos-2 12 h', 'timesfm_144_sub': 'TimesFM-2.5 12 h',
          'chronos2_full': 'Chronos-2 full history', 'timesfm_full': 'TimesFM-2.5 full history', 'knn': 'Analogue mean',
          'none_ens': 'No-memory network', 'none_s42_ft4': 'Fine-tuned per person', 'lgbm_mem': 'LightGBM + memory',
-         'pem_ens': 'PEM (ours)'}
+         'pem_ens': 'PEM (ours, seed ensemble)'}
 
 
 def save(fig, name):
@@ -81,6 +81,9 @@ def fig2_main():
             lw = 2.0 if m == 'pem_ens' else 1.0
             ax.plot(d.h, d.rmse, marker='o', ms=3, lw=lw, color=cols.get(m, INK2), label=NAMES.get(m, m), zorder=3 if m == 'pem_ens' else 2)
             ax.fill_between(d.h, d.lo, d.hi, color=cols.get(m, INK2), alpha=0.12, lw=0)
+        if T is Ss and (TAB / 'rev_mem28_subset.csv').exists():
+            M = pd.read_csv(TAB / 'rev_mem28_subset.csv'); d = M[M.method == 'pem_seedmean_mem28'].sort_values('h')
+            ax.plot(d.h, d.rmse, marker='s', ms=3, lw=1.2, ls='--', color=C1, label='PEM, memory ≤ 28 d (seed mean)', zorder=3)
         ax.set_xticks([15, 30, 60, 90]); ax.set_xlabel('Forecast horizon (min)'); ax.set_ylabel('RMSE (mg/dL), participant mean')
         ax.set_title(title, loc='left'); ax.legend(fontsize=6, loc='upper left')
     save(fig, 'fig2_main_results')
@@ -96,8 +99,11 @@ def fig3_per_dataset():
         ax.scatter(P[m], y, s=18 if m == 'pem_ens' else 12, color=cols[m], label=NAMES.get(m, m), zorder=3, edgecolor='white', linewidth=0.5)
     for i, (k, r) in enumerate(P.iterrows()):
         ax.plot([r[ms].min(), r[ms].max()], [i, i], color=GRID, lw=1, zorder=1)
+    pub = pd.read_csv(TAB / 'published_glucofmbench_30min.csv', comment='#').set_index('dataset')
+    best = pub.drop(columns=['persistence_pub']).min(axis=1).reindex(P.index)
+    ax.scatter(best, y, marker='D', s=14, facecolor='none', edgecolor=INK, linewidth=0.8, label='Best published [11]', zorder=4)
     ax.set_yticks(y); ax.set_yticklabels([k.replace('_', ' ') for k in P.index]); ax.set_xlabel('30-min RMSE (mg/dL), participant mean')
-    ax.legend(fontsize=6, ncol=5, loc='lower center', bbox_to_anchor=(0.5, 1.0)); save(fig, 'fig3_per_dataset')
+    ax.legend(fontsize=6, ncol=6, loc='lower center', bbox_to_anchor=(0.5, 1.0)); save(fig, 'fig3_per_dataset')
 
 
 def fig4_paired():
@@ -122,7 +128,10 @@ def fig5_history_lodo():
     x = [str(v) for v in H.max_days]
     for c, h in zip([C1, C2, C3, C4], [15, 30, 60, 90]):
         axs[0].plot(range(len(H)), H[f'rmse_{h}'], marker='o', ms=3, lw=1.2, color=c, label=f'{h} min')
+        nm = pd.read_csv(TAB / 'main_all_windows.csv'); nm = nm[(nm.method == 'none_s42') & (nm.h == h)].rmse
+        if len(nm): axs[0].axhline(nm.values[0], color=c, lw=0.8, ls='--', alpha=0.8)
     axs[0].set_xticks(range(len(H))); axs[0].set_xticklabels(x); axs[0].set_xlabel('Memory restricted to the last … days')
+    axs[0].plot([], [], color=INK2, lw=0.8, ls='--', label='no memory')
     axs[0].set_ylabel('Test RMSE (mg/dL)'); axs[0].set_title('a  History available at inference', loc='left'); axs[0].legend(fontsize=6, ncol=2)
     d = L[L.h == 30].set_index('held')
     if {'lodo_pem', 'lodo_none'} <= set(d.columns):
@@ -132,7 +141,7 @@ def fig5_history_lodo():
         axs[1].scatter(d['lodo_pem'], y, s=18, color=C1, label='PEM, cohort unseen', zorder=3)
         if 'pem_ens_indist' in d: axs[1].scatter(d['pem_ens_indist'], y, marker='|', s=60, lw=1.2, color=INK, label='PEM, cohort in training', zorder=4)
         axs[1].set_yticks(y); axs[1].set_yticklabels([k.replace('_', ' ') for k in d.index], fontsize=6.5)
-        axs[1].set_xlabel('30-min RMSE (mg/dL)'); axs[1].set_title('b  Leave-one-dataset-out (cold start)', loc='left')
+        axs[1].set_xlabel('30-min RMSE (mg/dL)'); axs[1].set_title('b  Leave-one-dataset-out (cohort unseen)', loc='left')
         axs[1].legend(fontsize=5.8, loc='upper center', bbox_to_anchor=(0.5, -0.2), ncol=3, frameon=False, handletextpad=0.3, columnspacing=0.8)
     save(fig, 'fig5_history_lodo')
 
@@ -142,19 +151,19 @@ def fig6_clinical():
     fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.7))
     ms = [('pem_ens', C1), ('none_ens', C7), ('lgbm', C5), ('persistence', MUTED)]
     strata = ['rmse_hypo', 'rmse_in', 'rmse_hyper']; xl = ['<70', '70–180', '>180']
-    w = 0.16; xs = np.arange(3)
+    w = 0.135; xs = np.arange(3)
     rows = [(m, c, C[(C.method == m) & (C.h == 30)]) for m, c in ms]
-    lk = K[(K.method == 'lstm_s42') & (K.set == 'all') & (K.h == 30)]
-    rows.insert(2, ('lstm_s42', C2, lk.rename(columns={'rmse_in': 'rmse_in'})))
+    rows.insert(2, ('lstm_s42', C2, K[(K.method == 'lstm_s42') & (K.set == 'all') & (K.h == 30)]))
+    rows.insert(3, ('chronos2_144', C4, K[(K.method == 'chronos2_144') & (K.set == 'all') & (K.h == 30)]))
     for i, (m, c, r) in enumerate(rows):
         if not len(r): continue
-        axs[0].bar(xs + (i - 2) * w, [r[k].values[0] for k in strata], width=w * 0.9, color=c, label=NAMES.get(m, m))
+        axs[0].bar(xs + (i - 2.5) * w, [r[k].values[0] for k in strata], width=w * 0.9, color=c, label=NAMES.get(m, m))
     axs[0].set_xticks(xs); axs[0].set_xticklabels(xl); axs[0].set_xlabel('Reference glucose range (mg/dL)'); axs[0].set_ylabel('30-min RMSE (mg/dL)')
     axs[0].set_title('a  Error by glycaemic range', loc='left'); axs[0].legend(fontsize=5.8)
     # Clarke zone A by horizon
     for m, c in [('pem_ens', C1), ('none_ens', C7), ('persistence', MUTED)]:
         d = C[C.method == m].sort_values('h'); axs[1].plot(d.h, d.clarkeA, marker='o', ms=3, color=c, label=NAMES.get(m, m))
-    d = K[(K.method == 'lstm_s42') & (K.set == 'all')].sort_values('h'); axs[1].plot(d.h, d.clarkeA, marker='o', ms=3, color=C2, label='LSTM (benchmark)')
+    d = K[(K.method == 'lstm_s42') & (K.set == 'all')].sort_values('h'); axs[1].plot(d.h, d.clarkeA, marker='o', ms=3, color=C2, label='LSTM (our replica)')
     d = K[(K.method == 'chronos2_144') & (K.set == 'all')].sort_values('h'); axs[1].plot(d.h, d.clarkeA, marker='o', ms=3, color=C4, label='Chronos-2 12 h')
     axs[1].set_xticks([15, 30, 60, 90]); axs[1].set_xlabel('Horizon (min)'); axs[1].set_ylabel('Clarke zone A (%)'); axs[1].set_title('b  Clinical accuracy', loc='left'); axs[1].legend(fontsize=5.8)
     save(fig, 'fig6_clinical')

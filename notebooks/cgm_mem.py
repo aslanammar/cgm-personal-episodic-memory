@@ -75,6 +75,8 @@ def knn_personal(s, queries, cfg, K=32, block=1024, pool='personal', exclude_sub
         for si in np.unique(qsub):
             qi = np.where(qsub == si)[0]; q = queries[qi]
             e = ep_all[esub == si]
+            if cfg.get('freeze_before_test'):  # revision: memory frozen at the end of the training portion
+                e = e[s['part'][e + HMAX] != 2]
             if len(e) == 0: continue
             Mk = torch.from_numpy(key_features(s, e, cfg)); m2 = (Mk ** 2).sum(1)
             Qk = torch.from_numpy(key_features(s, q, cfg))

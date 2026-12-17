@@ -1,0 +1,220 @@
+[
+ {
+  "name": "abl_nodaily_s123",
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 0,
+  "seed": 123,
+  "test": true,
+  "out": "ablation"
+ },
+ {
+  "name": "abl_nokey2_s123",
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "daily": 7,
+  "seed": 123,
+  "test": true,
+  "out": "ablation"
+ },
+ {
+  "name": "abl_noankey_s123",
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 0,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "seed": 123,
+  "test": true,
+  "out": "ablation"
+ },
+ {
+  "name": "abl_notod_s123",
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key": {
+   "keylen": 24,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.0,
+   "w_slope": 1
+  },
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.0,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "seed": 123,
+  "test": true,
+  "out": "ablation"
+ },
+ {
+  "name": "abl_popmem_s123",
+  "mem": "population",
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key": {
+   "keylen": 24,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1,
+   "pop_max": 50000
+  },
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1,
+   "pop_max": 50000
+  },
+  "K2": 16,
+  "daily": 0,
+  "seed": 123,
+  "test": true,
+  "out": "ablation"
+ },
+ {
+  "name": "abl_nodaily_s2026",
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 0,
+  "seed": 2026,
+  "test": true,
+  "out": "ablation"
+ },
+ {
+  "name": "abl_nokey2_s2026",
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "daily": 7,
+  "seed": 2026,
+  "test": true,
+  "out": "ablation"
+ },
+ {
+  "name": "abl_noankey_s2026",
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 0,
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "seed": 2026,
+  "test": true,
+  "out": "ablation"
+ },
+ {
+  "name": "abl_notod_s2026",
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key": {
+   "keylen": 24,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.0,
+   "w_slope": 1
+  },
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.0,
+   "w_slope": 1
+  },
+  "K2": 16,
+  "daily": 7,
+  "seed": 2026,
+  "test": true,
+  "out": "ablation"
+ },
+ {
+  "name": "abl_popmem_s2026",
+  "mem": "population",
+  "stride": 2,
+  "epochs": 8,
+  "drop": 0.2,
+  "wd": 0.001,
+  "an_key": 24,
+  "key": {
+   "keylen": 24,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1,
+   "pop_max": 50000
+  },
+  "key2": {
+   "keylen": 72,
+   "w_shape": 1,
+   "w_level": 1,
+   "w_tod": 0.5,
+   "w_slope": 1,
+   "pop_max": 50000
+  },
+  "K2": 16,
+  "daily": 0,
+  "seed": 2026,
+  "test": true,
+  "out": "ablation"
+ }
+]

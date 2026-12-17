@@ -1,0 +1,12 @@
+dataset,hour_max_rise,hour_min_level,hour_max_level
+AZT1D,8,6,15
+BIG_IDEA_LAB,19,17,21
+Bris-T1D Open,13,7,22
+CGMacros,8,12,9
+Colas2019,15,6,23
+D1NAMO,16,15,23
+HUPA-UCM,18,14,19
+Hall2018,19,6,23
+ShanghaiT1DM,17,11,8
+ShanghaiT2DM,7,3,9
+T1DM-UOM,22,7,23
